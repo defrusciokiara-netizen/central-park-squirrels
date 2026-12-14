@@ -75,12 +75,11 @@ def demographics():
          "Cinnamon": "#B57945",
          "Black": "#252525"
          }
-    fur_counts = filtered_df["primary_fur_color"].value_counts()
- ### The fur_colors dictionary maps the fur color names to their corresponding hex color codes for visualization purposes. 
- ## for example: "Gray" maps to "#92979B" on the bar chart, This allows the bar chart to display bars in colors that represent the actual fur colors of the squirrels.
+    fur_counts = filtered_df["primary_fur_color"].value_counts() ### The fur_colors dictionary maps the fur color names to their corresponding hex color codes for visualization purposes. ## for example: "Gray" maps to "#92979B" on the bar chart, This allows the bar chart to display bars in colors that represent the actual fur colors of the squirrels.
 
-    st.warning("No fur color data is available for the selected age group.")    
-    st.stop()
+    if fur_counts.empty:
+        st.warning("No fur color data is available for the selected age group.")    
+        st.stop()
 
     fig, ax = plt.subplots()
     bar_colors = []
