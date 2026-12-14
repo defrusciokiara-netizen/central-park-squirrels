@@ -1,0 +1,9 @@
+[project]
+name = "central-park-squirrels"
+version = "0.1.0"
+dependencies = [
+    "streamlit",
+    "pandas",
+    "matplotlib",
+    "pydeck"
+]
